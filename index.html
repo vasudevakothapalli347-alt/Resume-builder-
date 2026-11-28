@@ -1,0 +1,366 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Resume Builder</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f4f9;
+    color: #222;
+}
+
+header {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    margin-bottom: 8px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 15px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.form-section, .preview-section {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000015;
+}
+
+h2 {
+    color: #172554;
+    margin-bottom: 20px;
+}
+
+h3 {
+    margin: 18px 0 10px;
+    color: #1e3a8a;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 11px;
+    margin: 7px 0 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 75px;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    margin: 8px 5px 8px 0;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.download {
+    background: #15803d;
+}
+
+.download:hover {
+    background: #166534;
+}
+
+#resume {
+    background: white;
+    padding: 25px;
+    border: 1px solid #ddd;
+    min-height: 650px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+#resume h1 {
+    color: #172554;
+    font-size: 26px;
+}
+
+#resume h3 {
+    border-bottom: 2px solid #2563eb;
+    padding-bottom: 5px;
+    margin-top: 20px;
+}
+
+#resume p {
+    margin: 5px 0;
+}
+
+@media(max-width: 750px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    #resume, #resume * {
+        visibility: visible;
+    }
+
+    #resume {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        border: none;
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>AI RESUME BUILDER</h1>
+    <p>Create Your Professional Resume Easily</p>
+</header>
+
+<div class="container">
+
+<!-- INPUT FORM -->
+
+<div class="form-section">
+
+<h2>Enter Your Details</h2>
+
+<h3>Personal Information</h3>
+
+<input id="name" placeholder="Full Name">
+<input id="email" type="email" placeholder="Email Address">
+<input id="phone" placeholder="Phone Number">
+<input id="address" placeholder="Address">
+
+<h3>Career Objective</h3>
+
+<textarea id="objective"
+placeholder="Enter your career objective"></textarea>
+
+<button onclick="generateObjective()">
+AI Generate Objective
+</button>
+
+<h3>Education</h3>
+
+<textarea id="education"
+placeholder="College Name, Degree, Year, CGPA"></textarea>
+
+<h3>Technical Skills</h3>
+
+<textarea id="technical"
+placeholder="Python, HTML, CSS, JavaScript, SQL"></textarea>
+
+<h3>Soft Skills</h3>
+
+<textarea id="soft"
+placeholder="Communication, Teamwork, Leadership"></textarea>
+
+<h3>Work Experience</h3>
+
+<textarea id="experience"
+placeholder="Enter your work experience or internship details"></textarea>
+
+<h3>Certifications</h3>
+
+<textarea id="certification"
+placeholder="Enter your certifications"></textarea>
+
+<h3>Projects</h3>
+
+<textarea id="projects"
+placeholder="Enter your project details"></textarea>
+
+<button onclick="generateResume()">
+Generate Resume
+</button>
+
+<button class="download" onclick="downloadPDF()">
+Download PDF
+</button>
+
+</div>
+
+<!-- RESUME PREVIEW -->
+
+<div class="preview-section">
+
+<h2>Resume Preview</h2>
+
+<div id="resume">
+
+<h1>Your Name</h1>
+
+<p>Email | Phone | Address</p>
+
+<h3>Career Objective</h3>
+<p>Your career objective will appear here.</p>
+
+<h3>Education</h3>
+<p>Your education details will appear here.</p>
+
+<h3>Technical Skills</h3>
+<p>Your technical skills will appear here.</p>
+
+<h3>Soft Skills</h3>
+<p>Your soft skills will appear here.</p>
+
+<h3>Work Experience</h3>
+<p>Your experience will appear here.</p>
+
+<h3>Certifications</h3>
+<p>Your certifications will appear here.</p>
+
+<h3>Projects</h3>
+<p>Your projects will appear here.</p>
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+// Generate professional career objective
+
+function generateObjective() {
+
+    let name = document.getElementById("name").value;
+    let skills = document.getElementById("technical").value;
+
+    if (!name || !skills) {
+        alert("Please enter your name and technical skills.");
+        return;
+    }
+
+    let objective =
+    "Motivated and dedicated individual with knowledge of " +
+    skills +
+    ". Eager to apply technical skills, learn new technologies, " +
+    "and contribute to organizational growth while developing " +
+    "professional experience.";
+
+    document.getElementById("objective").value = objective;
+
+    alert("Professional objective generated successfully!");
+}
+
+
+// Generate complete resume
+
+function generateResume() {
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let phone = document.getElementById("phone").value;
+    let address = document.getElementById("address").value;
+
+    let objective = document.getElementById("objective").value;
+    let education = document.getElementById("education").value;
+    let technical = document.getElementById("technical").value;
+    let soft = document.getElementById("soft").value;
+    let experience = document.getElementById("experience").value;
+    let certification = document.getElementById("certification").value;
+    let projects = document.getElementById("projects").value;
+
+    if (!name || !email || !phone) {
+        alert("Please enter your name, email and phone number.");
+        return;
+    }
+
+    document.getElementById("resume").innerHTML = `
+
+    <h1>${escapeHTML(name)}</h1>
+
+    <p>
+    ${escapeHTML(email)} |
+    ${escapeHTML(phone)} |
+    ${escapeHTML(address)}
+    </p>
+
+    <h3>CAREER OBJECTIVE</h3>
+    <p>${escapeHTML(objective)}</p>
+
+    <h3>EDUCATION</h3>
+    <p>${escapeHTML(education)}</p>
+
+    <h3>TECHNICAL SKILLS</h3>
+    <p>${escapeHTML(technical)}</p>
+
+    <h3>SOFT SKILLS</h3>
+    <p>${escapeHTML(soft)}</p>
+
+    <h3>WORK EXPERIENCE</h3>
+    <p>${escapeHTML(experience)}</p>
+
+    <h3>CERTIFICATIONS</h3>
+    <p>${escapeHTML(certification)}</p>
+
+    <h3>PROJECTS</h3>
+    <p>${escapeHTML(projects)}</p>
+
+    `;
+
+    alert("Your resume has been generated!");
+}
+
+
+// Protect user input from HTML injection
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, function(char) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        }[char];
+    });
+}
+
+
+// Download resume as PDF using browser print
+
+function downloadPDF() {
+    window.print();
+}
+
+</script>
+
+</body>
+</html>
